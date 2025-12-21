@@ -15,7 +15,7 @@ $username = $_SESSION["username"];
 // ---------- HANDLE LOGOUT ----------
 if (isset($_GET["logout"])) {
     session_destroy();
-    header("Location: login.php");
+    header("Location: home.php");
     exit;
 }
 
