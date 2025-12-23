@@ -14,31 +14,29 @@
 
         :root {
             --bg-primary: #ffffff;
-            --bg-secondary: #f8fafc;
-            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --text-primary: #1a202c;
-            --text-secondary: #4a5568;
-            --text-tertiary: #718096;
+            --bg-secondary: #fafafa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
             --accent-primary: #3b82f6;
             --accent-secondary: #8b5cf6;
             --card-bg: #ffffff;
-            --border-color: #e2e8f0;
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --border-color: #e5e5e5;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --income-color: #10b981;
+            --expense-color: #ef4444;
         }
 
         [data-theme="dark"] {
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --text-tertiary: #94a3b8;
-            --accent-primary: #60a5fa;
-            --accent-secondary: #a78bfa;
-            --card-bg: #1e293b;
-            --border-color: #334155;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --text-tertiary: #737373;
+            --card-bg: #1a1a1a;
+            --border-color: #262626;
             --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
             --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
             --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -51,7 +49,7 @@
             overflow-x: hidden;
         }
 
-        /* Header/Navigation */
+        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -60,6 +58,7 @@
             border-bottom: 1px solid var(--border-color);
             z-index: 1000;
             transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
 
         nav.scrolled {
@@ -88,7 +87,7 @@
         .logo-icon {
             width: 40px;
             height: 40px;
-            background: var(--bg-gradient);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -108,6 +107,7 @@
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s ease;
+            cursor: pointer;
         }
 
         .nav-links a:hover {
@@ -151,13 +151,13 @@
         }
 
         .btn-primary {
-            background: var(--bg-gradient);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: white;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
         }
 
         .btn-secondary {
@@ -199,24 +199,15 @@
             border: 1px solid var(--border-color);
         }
 
-        .hero-badge::before {
-            content: "●";
-            color: var(--accent-primary);
-            animation: pulse 2s infinite;
-        }
-
         .hero h1 {
             font-size: 3.5rem;
             line-height: 1.2;
             margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary);
         }
 
         .hero h1 .highlight {
-            background: var(--bg-gradient);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -266,6 +257,7 @@
         .section-header h2 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
+            color: var(--text-primary);
         }
 
         .section-header p {
@@ -290,13 +282,6 @@
             animation: fadeInUp 0.6s ease-out backwards;
         }
 
-        .feature-card:nth-child(1) { animation-delay: 0.1s; }
-        .feature-card:nth-child(2) { animation-delay: 0.2s; }
-        .feature-card:nth-child(3) { animation-delay: 0.3s; }
-        .feature-card:nth-child(4) { animation-delay: 0.4s; }
-        .feature-card:nth-child(5) { animation-delay: 0.5s; }
-        .feature-card:nth-child(6) { animation-delay: 0.6s; }
-
         .feature-card:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-lg);
@@ -317,6 +302,7 @@
         .feature-card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
+            color: var(--text-primary);
         }
 
         .feature-card p {
@@ -324,31 +310,97 @@
             line-height: 1.7;
         }
 
-        /* Stats Section */
-        .stats {
-            background: var(--bg-gradient);
-            padding: 80px 2rem;
-            color: white;
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 2rem;
+            background: var(--bg-primary);
         }
 
-        .stats-container {
+        .benefits-container {
             max-width: 1400px;
             margin: 0 auto;
+        }
+
+        .benefits-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .about-container p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item {
             text-align: center;
         }
 
         .stat-item h3 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 3rem;
             font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
         }
 
         .stat-item p {
-            font-size: 1.15rem;
-            opacity: 0.9;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
         }
 
         /* CTA Section */
@@ -360,23 +412,12 @@
         }
 
         .cta-box {
-            background: var(--bg-gradient);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             padding: 80px 60px;
             border-radius: 24px;
             box-shadow: var(--shadow-lg);
             position: relative;
             overflow: hidden;
-        }
-
-        .cta-box::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            animation: rotate 20s linear infinite;
         }
 
         .cta-content {
@@ -461,16 +502,6 @@
             }
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
         /* Responsive */
         @media (max-width: 968px) {
             .hero {
@@ -482,43 +513,12 @@
                 font-size: 2.5rem;
             }
 
-            .hero p {
-                font-size: 1.1rem;
-            }
-
             .nav-links {
                 display: none;
             }
 
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
             .cta h2 {
                 font-size: 2rem;
-            }
-
-            .cta-box {
-                padding: 60px 30px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .section-header h2 {
-                font-size: 2rem;
-            }
-
-            .stats-container {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .stat-item h3 {
-                font-size: 2.5rem;
             }
         }
     </style>
@@ -533,15 +533,13 @@
             </a>
             
             <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#benefits">Benefits</a>
-                <a href="#about">About</a>
+                <a onclick="scrollToSection('features')">Features</a>
+                <a onclick="scrollToSection('benefits')">Benefits</a>
+                <a onclick="scrollToSection('about')">About</a>
             </div>
 
             <div class="nav-actions">
-                <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">
-                    🌙
-                </button>
+                <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">🌙</button>
                 <a href="login.php" class="btn btn-secondary">Sign In</a>
                 <a href="login.php" class="btn btn-primary">Get Started</a>
             </div>
@@ -551,22 +549,16 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-badge">
-                Track. Save. Grow.
-            </div>
-            <h1>
-                Take Control of Your <span class="highlight">Financial Future</span>
-            </h1>
-            <p>
-                Smart budgeting, expense tracking, and financial insights all in one place. Make informed decisions and achieve your financial goals faster.
-            </p>
+            <div class="hero-badge">Track. Save. Grow.</div>
+            <h1>Take Control of Your <span class="highlight">Financial Future</span></h1>
+            <p>Smart budgeting, expense tracking, and financial insights all in one place. Make informed decisions and achieve your financial goals faster.</p>
             <div class="hero-actions">
                 <a href="login.php" class="btn btn-primary">Start Free Trial →</a>
-                <a href="#features" class="btn btn-secondary">Watch Demo</a>
+                <a onclick="scrollToSection('features')" class="btn btn-secondary">Learn More</a>
             </div>
         </div>
         <div class="hero-image">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%231e293b' width='800' height='600'/%3E%3Cg fill='%233b82f6' opacity='0.1'%3E%3Ccircle cx='400' cy='300' r='200'/%3E%3Ccircle cx='600' cy='200' r='150'/%3E%3C/g%3E%3Ctext x='400' y='320' font-family='Arial' font-size='60' fill='%23f1f5f9' text-anchor='middle'%3E📊 Finance Dashboard%3C/text%3E%3C/svg%3E" alt="Finance Dashboard Preview">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%231a1a1a' width='800' height='600'/%3E%3Cg fill='%233b82f6' opacity='0.1'%3E%3Ccircle cx='400' cy='300' r='200'/%3E%3Ccircle cx='600' cy='200' r='150'/%3E%3C/g%3E%3Ctext x='400' y='320' font-family='Arial' font-size='60' fill='%23f5f5f5' text-anchor='middle'%3E📊 Dashboard%3C/text%3E%3C/svg%3E" alt="Finance Dashboard">
         </div>
     </section>
 
@@ -618,24 +610,59 @@
         </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="stats-container">
-            <div class="stat-item">
-                <h3>500K+</h3>
-                <p>Active Users</p>
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="benefits-container">
+            <div class="section-header">
+                <h2>Why Choose Finance Tracker?</h2>
+                <p>Join thousands of users who are transforming their financial lives</p>
             </div>
-            <div class="stat-item">
-                <h3>$2.5B+</h3>
-                <p>Tracked Transactions</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-number">01</div>
+                    <h3>Easy to Use</h3>
+                    <p>Intuitive interface designed for everyone, from beginners to experts</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">02</div>
+                    <h3>Real-Time Insights</h3>
+                    <p>Get instant updates and analytics on your financial health</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">03</div>
+                    <h3>100% Secure</h3>
+                    <p>Bank-level encryption keeps your data safe and private</p>
+                </div>
             </div>
-            <div class="stat-item">
-                <h3>4.9/5</h3>
-                <p>User Rating</p>
-            </div>
-            <div class="stat-item">
-                <h3>99.9%</h3>
-                <p>Uptime</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <h2>Trusted by Thousands</h2>
+            <p>Finance Tracker helps individuals and families take control of their financial future. Our mission is to make personal finance management simple, accessible, and effective for everyone.</p>
+            
+            <div class="about-stats">
+                <div class="stat-item">
+                    <h3>500K+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3>$2.5B+</h3>
+                    <p>Tracked</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.9/5</h3>
+                    <p>Rating</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99.9%</h3>
+                    <p>Uptime</p>
+                </div>
             </div>
         </div>
     </section>
@@ -648,14 +675,13 @@
                 <p>Join thousands of users who are already saving more and spending smarter with Finance Tracker.</p>
                 <div class="cta-actions">
                     <a href="login.php" class="btn btn-white">Get Started Free →</a>
-                    <a href="#features" class="btn btn-outline">Schedule Demo</a>
+                    <a onclick="scrollToSection('features')" class="btn btn-outline">Learn More</a>
                 </div>
             </div>
         </div>
     </section>
 
     <script>
-        // Theme Toggle
         function toggleTheme() {
             const html = document.documentElement;
             const currentTheme = html.getAttribute('data-theme');
@@ -668,14 +694,19 @@
             toggle.textContent = newTheme === 'dark' ? '🌙' : '☀️';
         }
 
-        // Load saved theme
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
             document.getElementById('theme-toggle').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
         });
 
-        // Navbar scroll effect
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -683,20 +714,6 @@
             } else {
                 navbar.classList.remove('scrolled');
             }
-        });
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
         });
     </script>
 </body>
