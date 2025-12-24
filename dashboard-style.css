@@ -201,6 +201,12 @@ body {
     color: var(--text-secondary);
 }
 
+.header-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
 .theme-toggle {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
@@ -218,6 +224,26 @@ body {
 .theme-toggle:hover {
     transform: rotate(15deg) scale(1.1);
     box-shadow: var(--shadow-md);
+}
+
+.btn-export {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-export:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
 }
 
 /* Stats Grid */
@@ -595,4 +621,111 @@ body {
 .form-card,
 .transactions-section {
     animation: slideIn 0.4s ease-out;
+}
+
+/* All Transactions Table */
+.all-transactions-section {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    margin-top: 2rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.transactions-table thead {
+    background: var(--bg-primary);
+    position: sticky;
+    top: 0;
+}
+
+.transactions-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.transactions-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.transactions-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.transactions-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.type-badge.income {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--income-color);
+}
+
+.type-badge.expense {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--expense-color);
+}
+
+.amount-cell {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.amount-cell.income {
+    color: var(--income-color);
+}
+
+.amount-cell.expense {
+    color: var(--expense-color);
+}
+
+.empty-cell {
+    text-align: center;
+    color: var(--text-tertiary);
+    padding: 3rem 1rem;
+    font-style: italic;
+}
+
+.delete-btn-small {
+    background: transparent;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+    padding: 0.25rem 0.5rem;
+}
+
+.delete-btn-small:hover {
+    opacity: 1;
+    transform: scale(1.2);
 }

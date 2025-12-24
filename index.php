@@ -17,6 +17,41 @@ if (isset($_GET["logout"])) {
     exit;
 }
 
+// Handle CSV Export
+if (isset($_GET["export"]) && $_GET["export"] === "csv") {
+    $stmt = mysqli_prepare($conn, "SELECT * FROM transactions WHERE user_id = ? ORDER BY date DESC");
+    mysqli_stmt_bind_param($stmt, "i", $userId);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $exportData = mysqli_fetch_all($result, MYSQLI_ASSOC);
+    mysqli_stmt_close($stmt);
+    
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="finance_tracker_' . date('Y-m-d') . '.csv"');
+    
+    $output = fopen('php://output', 'w');
+    
+    // Add UTF-8 BOM for Excel compatibility
+    fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
+    
+    // Header row
+    fputcsv($output, ['Date', 'Description', 'Category', 'Type', 'Amount (₹)']);
+    
+    // Data rows
+    foreach ($exportData as $row) {
+        fputcsv($output, [
+            $row['date'],
+            $row['description'],
+            $row['category'],
+            ucfirst($row['type']),
+            number_format($row['amount'], 2)
+        ]);
+    }
+    
+    fclose($output);
+    exit;
+}
+
 // Handle add transaction
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["action"]) && $_POST["action"] === "add") {
     $date = $_POST["date"] ?? "";
@@ -155,6 +190,10 @@ $recentTransactions = array_slice($transactions, 0, 5);
                 <span class="nav-icon">📈</span>
                 <span>Analytics</span>
             </a>
+            <a href="#all-transactions" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span>All Records</span>
+            </a>
         </nav>
 
         <div class="sidebar-footer">
@@ -178,12 +217,17 @@ $recentTransactions = array_slice($transactions, 0, 5);
         <!-- Header -->
         <header class="dashboard-header">
             <div>
-                <h1>Welcome back, <?php echo htmlspecialchars($username); ?>!</h1>
+                <h1>Welcome back, <?php echo htmlspecialchars($username); ?>! 👋</h1>
                 <p>Here's what's happening with your finances today</p>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">
-                <span id="theme-icon">🌙</span>
-            </button>
+            <div class="header-actions">
+                <a href="?export=csv" class="btn btn-export" title="Export all transactions to CSV">
+                    📥 Export CSV
+                </a>
+                <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
         </header>
 
         <!-- Stats Cards -->
@@ -223,19 +267,19 @@ $recentTransactions = array_slice($transactions, 0, 5);
                     <h3>Transactions</h3>
                 </div>
                 <p class="stat-value"><?php echo count($transactions); ?></p>
-                <span class="stat-trend">This month</span>
+                <span class="stat-trend">Total records</span>
             </div>
         </section>
 
         <!-- Charts Section -->
         <section class="charts-section" id="analytics">
             <div class="chart-card">
-                <h3>Expense by Category</h3>
+                <h3>📊 Expense by Category</h3>
                 <canvas id="categoryChart"></canvas>
             </div>
 
             <div class="chart-card">
-                <h3>Income vs Expense</h3>
+                <h3>📈 Income vs Expense</h3>
                 <canvas id="incomeExpenseChart"></canvas>
             </div>
         </section>
@@ -255,13 +299,13 @@ $recentTransactions = array_slice($transactions, 0, 5);
                     <div class="form-group">
                         <label>Type</label>
                         <select name="type" required>
-                            <option value="income">Income</option>
-                            <option value="expense">Expense</option>
+                            <option value="income">💰 Income</option>
+                            <option value="expense">💸 Expense</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label>Amount</label>
+                        <label>Amount (₹)</label>
                         <input type="number" step="0.01" name="amount" placeholder="0.00" required>
                     </div>
                 </div>
@@ -274,7 +318,7 @@ $recentTransactions = array_slice($transactions, 0, 5);
 
                     <div class="form-group">
                         <label>Category</label>
-                        <input type="text" name="category" placeholder="e.g., Food, Rent" required>
+                        <input type="text" name="category" placeholder="e.g., Food, Rent, Salary" required>
                     </div>
                 </div>
 
@@ -285,7 +329,7 @@ $recentTransactions = array_slice($transactions, 0, 5);
         <!-- Recent Transactions -->
         <section class="transactions-section" id="transactions">
             <div class="section-header">
-                <h2>Recent Transactions</h2>
+                <h2>💳 Recent Transactions</h2>
                 <a href="#all-transactions" class="btn btn-secondary">View All</a>
             </div>
 
@@ -312,11 +356,71 @@ $recentTransactions = array_slice($transactions, 0, 5);
                             <form method="POST" onsubmit="return confirm('Delete this transaction?');">
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="id" value="<?php echo $tx['id']; ?>">
-                                <button type="submit" class="delete-btn">🗑️</button>
+                                <button type="submit" class="delete-btn" title="Delete transaction">🗑️</button>
                             </form>
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
+            </div>
+        </section>
+
+        <!-- All Transactions Table -->
+        <section class="all-transactions-section" id="all-transactions">
+            <div class="section-header">
+                <h2>📋 All Transactions</h2>
+                <div class="header-actions">
+                    <a href="?export=csv" class="btn btn-export">
+                        📥 Export All to CSV
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount (₹)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (count($transactions) === 0): ?>
+                            <tr>
+                                <td colspan="6" class="empty-cell">
+                                    No transactions found. Add your first transaction above!
+                                </td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($transactions as $tx): ?>
+                                <tr>
+                                    <td><?php echo date('M d, Y', strtotime($tx['date'])); ?></td>
+                                    <td><?php echo htmlspecialchars($tx['description']); ?></td>
+                                    <td><?php echo htmlspecialchars($tx['category']); ?></td>
+                                    <td>
+                                        <span class="type-badge <?php echo $tx['type']; ?>">
+                                            <?php echo $tx['type'] === 'income' ? '💰' : '💸'; ?>
+                                            <?php echo ucfirst($tx['type']); ?>
+                                        </span>
+                                    </td>
+                                    <td class="amount-cell <?php echo $tx['type']; ?>">
+                                        <?php echo $tx['type'] === 'income' ? '+' : '-'; ?>₹<?php echo number_format($tx['amount'], 2); ?>
+                                    </td>
+                                    <td>
+                                        <form method="POST" onsubmit="return confirm('Delete this transaction?');" style="display: inline;">
+                                            <input type="hidden" name="action" value="delete">
+                                            <input type="hidden" name="id" value="<?php echo $tx['id']; ?>">
+                                            <button type="submit" class="delete-btn-small" title="Delete">🗑️</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
             </div>
         </section>
     </main>
@@ -370,7 +474,7 @@ const categoryChart = new Chart(document.getElementById('categoryChart'), {
         datasets: [{
             data: amounts,
             backgroundColor: [
-                '#3b82f6', '#8b5cf6', '#ef4444', '#10b981', '#f59e0b', '#ec4899'
+                '#3b82f6', '#8b5cf6', '#ef4444', '#10b981', '#f59e0b', '#ec4899', '#14b8a6', '#f97316'
             ]
         }]
     },
@@ -380,7 +484,11 @@ const categoryChart = new Chart(document.getElementById('categoryChart'), {
         plugins: {
             legend: {
                 position: 'bottom',
-                labels: { color: colors.text }
+                labels: { 
+                    color: colors.text,
+                    padding: 15,
+                    font: { size: 12 }
+                }
             }
         }
     }
@@ -393,7 +501,8 @@ const incomeExpenseChart = new Chart(document.getElementById('incomeExpenseChart
         labels: ['Income', 'Expense'],
         datasets: [{
             data: [<?php echo $totalIncome; ?>, <?php echo $totalExpense; ?>],
-            backgroundColor: ['#10b981', '#ef4444']
+            backgroundColor: ['#10b981', '#ef4444'],
+            borderRadius: 8
         }]
     },
     options: {
@@ -405,7 +514,12 @@ const incomeExpenseChart = new Chart(document.getElementById('incomeExpenseChart
         scales: {
             y: {
                 beginAtZero: true,
-                ticks: { color: colors.text },
+                ticks: { 
+                    color: colors.text,
+                    callback: function(value) {
+                        return '₹' + value.toLocaleString();
+                    }
+                },
                 grid: { color: colors.grid }
             },
             x: {
